@@ -4,6 +4,10 @@ A browser-based antibiotic training tool built around direct manipulation — no
 
 **Live:** open `index.html` in any browser (no build step, no server required for local use).
 
+![Start screen](docs/screenshot-start.png)
+
+![Game screen — Armory Drill with ceftriaxone and doxycycline loaded](docs/screenshot-game.png)
+
 ---
 
 ## How the app works
