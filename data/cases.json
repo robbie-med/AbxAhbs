@@ -1,0 +1,621 @@
+[
+  {
+    "id": "cap_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "CAP",
+    "summary": "67M, COPD, fever, productive cough, RLL infiltrate. No MRSA risk.",
+    "task": "Empiric antibiotics for inpatient non-ICU CAP",
+    "vitals": { "temp": 38.6, "hr": 112, "rr": 24, "bp": "118/66", "spo2": 91 },
+    "constraints": ["QTc 520", "CrCl 55"],
+    "likelyBugs": ["strep_pneumo", "h_flu", "atypicals"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "1 g", "route": "IV", "interval": "q24h" },
+      { "drug": "doxycycline", "dose": "100 mg", "route": "PO", "interval": "BID" }
+    ],
+    "duration": "5 days",
+    "cultureEvent": null,
+    "teaching": "QTc 520 is a contraindication to azithromycin and fluoroquinolones. Doxycycline is safe and covers atypicals. Standard CAP combination: beta-lactam + atypical.",
+    "pitfalls": ["azithromycin - QT risk", "levofloxacin - QT risk", "cefepime - too broad for CAP", "monotherapy with ceftriaxone alone - misses atypicals"]
+  },
+  {
+    "id": "cap_02",
+    "mode": "armory",
+    "level": 1,
+    "syndrome": "CAP",
+    "summary": "45F, previously healthy, outpatient, fever, dry cough, myalgias, CXR patchy bilateral infiltrates.",
+    "task": "Empiric antibiotics for outpatient CAP",
+    "vitals": { "temp": 38.2, "hr": 98, "rr": 18, "bp": "122/78", "spo2": 97 },
+    "constraints": [],
+    "likelyBugs": ["atypicals", "strep_pneumo"],
+    "severity": "outpatient",
+    "bestRegimen": [
+      { "drug": "doxycycline", "dose": "100 mg", "route": "PO", "interval": "BID" }
+    ],
+    "duration": "5 days",
+    "cultureEvent": null,
+    "teaching": "Walking pneumonia pattern: young, dry cough, myalgias, patchy bilateral. Atypicals most likely. Doxycycline monotherapy is first-line outpatient.",
+    "pitfalls": ["ceftriaxone - IV drug for outpatient", "pip-tazo - way too broad", "vancomycin - overkill, no MRSA risk"]
+  },
+  {
+    "id": "cap_03",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "CAP",
+    "summary": "78M, nursing home resident, severe sepsis, RLL infiltrate, aspiration risk, ICU admission.",
+    "task": "Empiric antibiotics for ICU CAP with aspiration concern",
+    "vitals": { "temp": 39.1, "hr": 120, "rr": 28, "bp": "88/54", "spo2": 88 },
+    "constraints": ["CrCl 30"],
+    "likelyBugs": ["strep_pneumo", "h_flu", "atypicals", "anaerobes"],
+    "severity": "ICU",
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "2 g", "route": "IV", "interval": "q24h" },
+      { "drug": "azithromycin", "dose": "500 mg", "route": "IV", "interval": "daily" },
+      { "drug": "metronidazole", "dose": "500 mg", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "ICU CAP: ceftriaxone + azithromycin (or fluoroquinolone). Add anaerobic coverage for aspiration. CrCl 30 - avoid nitrofurantoin but most IV antibiotics okay.",
+    "pitfalls": ["missing atypical coverage in ICU CAP", "forgetting anaerobic coverage with aspiration", "pip-tazo monotherapy - misses atypicals"]
+  },
+  {
+    "id": "pyelo_01",
+    "mode": "armory",
+    "level": 1,
+    "syndrome": "Pyelonephritis",
+    "summary": "28F, fever, flank pain, dysuria. No prior UTIs. Urine culture pending.",
+    "task": "Empiric therapy for uncomplicated pyelonephritis",
+    "vitals": { "temp": 38.4, "hr": 95, "rr": 16, "bp": "124/78", "spo2": 99 },
+    "constraints": [],
+    "likelyBugs": ["e_coli"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "1 g", "route": "IV", "interval": "q24h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": {
+      "time": "post_submit",
+      "organism": "e_coli",
+      "susceptibilities": {
+        "ceftriaxone": "S", "cefepime": "S", "pip_tazo": "S", "meropenem": "S", "ciprofloxacin": "S", "tmp_smx": "S"
+      },
+      "bestDeescalation": "ceftriaxone",
+      "oralOption": "tmp_smx",
+      "task": "Culture confirms E. coli susceptible to ceftriaxone. Patient improving. Step down to oral therapy.",
+      "teaching": "Once improving and tolerating PO, switch to TMP-SMX or ciprofloxacin (if susceptible) to complete 7-14 day course."
+    },
+    "teaching": "E. coli most common. Ceftriaxone IV empirically. Step down to oral once culture and sensitivities available and patient improving.",
+    "pitfalls": ["meropenem - too broad for simple pyelo", "nitrofurantoin - bladder only, no tissue penetration", "ciprofloxacin - check local resistance rates"]
+  },
+  {
+    "id": "pyelo_02",
+    "mode": "culture_drop",
+    "level": 4,
+    "syndrome": "Pyelonephritis",
+    "summary": "55M, DM2, fever, flank pain, bacteremia. Started on cefepime empirically.",
+    "task": "De-escalate current therapy: cefepime",
+    "vitals": { "temp": 38.8, "hr": 108, "rr": 20, "bp": "110/70", "spo2": 96 },
+    "constraints": ["DM2", "CrCl 45"],
+    "likelyBugs": ["e_coli", "klebsiella"],
+    "severity": "inpatient_nonICU",
+    "currentRegimen": [
+      { "drug": "cefepime", "dose": "1 g", "route": "IV", "interval": "q12h" }
+    ],
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "2 g", "route": "IV", "interval": "q24h" }
+    ],
+    "duration": "14 days",
+    "cultureEvent": {
+      "time": "at_start",
+      "organism": "e_coli",
+      "susceptibilities": {
+        "ceftriaxone": "S", "cefepime": "S", "pip_tazo": "S", "meropenem": "S", "ciprofloxacin": "R"
+      },
+      "bestDeescalation": "ceftriaxone",
+      "task": "Blood culture: E. coli. Ceftriaxone S. De-escalate from cefepime.",
+      "teaching": "E. coli bacteremia susceptible to ceftriaxone. De-escalate from cefepime (4th gen) to ceftriaxone (3rd gen). Ciprofloxacin resistant - do not use."
+    },
+    "teaching": "De-escalation principle: once susceptibilities known, use narrowest effective agent. E. coli susceptible to ceftriaxone - no need for cefepime.",
+    "pitfalls": ["staying on cefepime - unnecessarily broad", "using ciprofloxacin - resistant", "switching to meropenem - escalation without indication"]
+  },
+  {
+    "id": "ssti_01",
+    "mode": "armory",
+    "level": 1,
+    "syndrome": "SSTI",
+    "summary": "35M, cellulitis right leg, no drainage, no abscess, no IV drug use, low MRSA risk.",
+    "task": "Empiric antibiotics for non-purulent cellulitis",
+    "vitals": { "temp": 37.8, "hr": 88, "rr": 16, "bp": "130/82", "spo2": 99 },
+    "constraints": [],
+    "likelyBugs": ["mssa", "strep_pneumo"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "cefazolin", "dose": "2 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "5 days",
+    "cultureEvent": null,
+    "teaching": "Non-purulent cellulitis: Strep and MSSA. Cefazolin IV is preferred. No anaerobic or MRSA coverage needed unless risk factors.",
+    "pitfalls": ["vancomycin - overkill for low MRSA risk cellulitis", "ceftriaxone - reasonable but cefazolin preferred for MSSA skin", "pip-tazo - far too broad"]
+  },
+  {
+    "id": "ssti_02",
+    "mode": "armory",
+    "level": 2,
+    "syndrome": "SSTI",
+    "summary": "42M, IVDU, purulent wound right arm, draining abscess, fever. High MRSA risk.",
+    "task": "Empiric antibiotics for purulent SSTI with MRSA risk",
+    "vitals": { "temp": 38.5, "hr": 104, "rr": 18, "bp": "126/80", "spo2": 98 },
+    "constraints": ["MRSA risk", "IVDU"],
+    "likelyBugs": ["mrsa", "mssa"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "vancomycin", "dose": "15-20 mg/kg", "route": "IV", "interval": "q12h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": {
+      "time": "post_submit",
+      "organism": "mssa",
+      "susceptibilities": {
+        "cefazolin": "S", "vancomycin": "S", "daptomycin": "S"
+      },
+      "bestDeescalation": "cefazolin",
+      "task": "Wound culture: MSSA. De-escalate from vancomycin.",
+      "teaching": "MSSA confirmed: switch to cefazolin IV. Vancomycin is inferior to cefazolin for MSSA bacteremia/deep infections. Always de-escalate when MSSA confirmed."
+    },
+    "teaching": "IVDU + purulent: MRSA coverage empirically with vancomycin. Always de-escalate to cefazolin if MSSA confirmed.",
+    "pitfalls": ["cefazolin empirically - misses MRSA in IVDU", "doxycycline - insufficient for bacteremia/deep SSTI", "missing de-escalation to cefazolin once MSSA confirmed"]
+  },
+  {
+    "id": "uti_01",
+    "mode": "armory",
+    "level": 1,
+    "syndrome": "UTI",
+    "summary": "24F, uncomplicated UTI, dysuria, frequency. Outpatient. No pregnancy.",
+    "task": "Empiric therapy for uncomplicated cystitis",
+    "vitals": { "temp": 37.2, "hr": 72, "rr": 14, "bp": "118/72", "spo2": 99 },
+    "constraints": [],
+    "likelyBugs": ["e_coli"],
+    "severity": "outpatient",
+    "bestRegimen": [
+      { "drug": "nitrofurantoin", "dose": "100 mg", "route": "PO", "interval": "BID" }
+    ],
+    "duration": "5 days",
+    "cultureEvent": null,
+    "teaching": "Uncomplicated cystitis: nitrofurantoin 5 days or TMP-SMX 3 days (check local resistance). Avoid fluoroquinolones for simple UTI - stewardship.",
+    "pitfalls": ["levofloxacin - overkill for uncomplicated UTI", "ceftriaxone - IV unnecessary", "meropenem - extreme overkill"]
+  },
+  {
+    "id": "uti_02",
+    "mode": "armory",
+    "level": 2,
+    "syndrome": "UTI",
+    "summary": "72F, recurrent UTI, CrCl 25, nursing home resident, urinalysis with pyuria.",
+    "task": "Empiric therapy for UTI with renal impairment",
+    "vitals": { "temp": 37.6, "hr": 82, "rr": 16, "bp": "138/86", "spo2": 97 },
+    "constraints": ["CrCl 25"],
+    "likelyBugs": ["e_coli", "klebsiella"],
+    "severity": "outpatient",
+    "bestRegimen": [
+      { "drug": "tmp_smx", "dose": "1 DS tab", "route": "PO", "interval": "BID" }
+    ],
+    "duration": "3 days",
+    "cultureEvent": null,
+    "teaching": "CrCl 25: avoid nitrofurantoin (requires CrCl > 30 for efficacy). TMP-SMX is preferred if local resistance allows. Check culture.",
+    "pitfalls": ["nitrofurantoin - contraindicated CrCl < 30", "levofloxacin - fluoroquinolone sparing", "ceftriaxone - IV overkill for simple UTI"]
+  },
+  {
+    "id": "intraab_01",
+    "mode": "armory",
+    "level": 2,
+    "syndrome": "Intraabdominal infection",
+    "summary": "58M, perforated appendix, peritonitis, OR in 2 hours.",
+    "task": "Empiric antibiotics for intraabdominal infection",
+    "vitals": { "temp": 38.9, "hr": 115, "rr": 22, "bp": "106/68", "spo2": 97 },
+    "constraints": [],
+    "likelyBugs": ["e_coli", "klebsiella", "anaerobes"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "2 g", "route": "IV", "interval": "q24h" },
+      { "drug": "metronidazole", "dose": "500 mg", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "4 days",
+    "cultureEvent": null,
+    "teaching": "Intraabdominal: need gram-neg and anaerobic coverage. Ceftriaxone + metronidazole is narrow, effective. Duration 4 days if source controlled. Pip-tazo acceptable but broader.",
+    "pitfalls": ["ceftriaxone alone - misses anaerobes", "cefazolin - misses gram-negatives and anaerobes", "meropenem - too broad for community-acquired perforated appendix"]
+  },
+  {
+    "id": "intraab_02",
+    "mode": "armory",
+    "level": 4,
+    "syndrome": "Intraabdominal infection",
+    "summary": "65F, post-op day 5 colectomy, fever, abdominal pain, wound infection, prior ESBL E. coli UTI 3 months ago.",
+    "task": "Empiric antibiotics for post-op intraabdominal infection with ESBL history",
+    "vitals": { "temp": 38.7, "hr": 110, "rr": 20, "bp": "112/72", "spo2": 96 },
+    "constraints": ["prior ESBL E. coli", "CrCl 50"],
+    "likelyBugs": ["e_coli", "klebsiella", "anaerobes"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "meropenem", "dose": "1 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "Prior ESBL: empirically broaden to meropenem for serious intraabdominal infection. Ertapenem acceptable alternative - covers ESBL but not Pseudomonas.",
+    "pitfalls": ["ceftriaxone - likely ESBL resistance", "cefepime - ESBL may be resistant", "missing that ESBL history changes empiric choice"]
+  },
+  {
+    "id": "hap_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "HAP",
+    "summary": "70M, day 6 of hospitalization, new fever, purulent sputum, new infiltrate. On floor, not ICU.",
+    "task": "Empiric antibiotics for hospital-acquired pneumonia",
+    "vitals": { "temp": 38.8, "hr": 102, "rr": 24, "bp": "130/80", "spo2": 93 },
+    "constraints": ["hospitalized > 5 days"],
+    "likelyBugs": ["pseudomonas", "klebsiella", "mssa", "mrsa"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "cefepime", "dose": "2 g", "route": "IV", "interval": "q8h" },
+      { "drug": "vancomycin", "dose": "15-20 mg/kg", "route": "IV", "interval": "q12h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "HAP after 5+ days: cover Pseudomonas and MRSA. Anti-pseudomonal beta-lactam + vancomycin. De-escalate based on cultures.",
+    "pitfalls": ["ceftriaxone - misses Pseudomonas", "missing MRSA coverage in HAP", "missing Pseudomonas coverage with just cefazolin"]
+  },
+  {
+    "id": "bacteremia_01",
+    "mode": "bug_drill",
+    "level": 4,
+    "syndrome": "Bacteremia",
+    "summary": "Blood culture: MSSA. Bacteremia confirmed. Patient currently on vancomycin empirically.",
+    "task": "Targeted therapy for MSSA bacteremia - optimize",
+    "vitals": { "temp": 37.9, "hr": 92, "rr": 18, "bp": "118/74", "spo2": 98 },
+    "constraints": [],
+    "likelyBugs": ["mssa"],
+    "severity": "inpatient_nonICU",
+    "currentRegimen": [
+      { "drug": "vancomycin", "dose": "1 g", "route": "IV", "interval": "q12h" }
+    ],
+    "bestRegimen": [
+      { "drug": "cefazolin", "dose": "2 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "14 days",
+    "cultureEvent": null,
+    "teaching": "MSSA bacteremia: cefazolin is SUPERIOR to vancomycin. Randomized data shows better outcomes. Always de-escalate from vancomycin once MSSA confirmed.",
+    "pitfalls": ["continuing vancomycin for MSSA - inferior outcomes", "using daptomycin - acceptable but not superior to cefazolin", "using linezolid - not first-line for bacteremia"]
+  },
+  {
+    "id": "meningitis_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "Meningitis",
+    "summary": "22M, college student, fever, severe headache, neck stiffness, petechial rash, lumbar puncture ordered.",
+    "task": "Empiric antibiotics for bacterial meningitis",
+    "vitals": { "temp": 39.4, "hr": 122, "rr": 20, "bp": "108/66", "spo2": 98 },
+    "constraints": [],
+    "likelyBugs": ["strep_pneumo", "h_flu"],
+    "severity": "ICU",
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "2 g", "route": "IV", "interval": "q24h" }
+    ],
+    "duration": "10 days",
+    "cultureEvent": null,
+    "teaching": "Suspected meningitis: ceftriaxone 2 g IV q12h (NOT q24h for meningitis - higher doses needed). Consider adding vancomycin if pneumococcal resistance concerns. Do not delay antibiotics for LP.",
+    "pitfalls": ["using q24h dosing for meningitis - needs q12h for CNS penetration", "delaying for LP results", "using cefazolin - poor CNS penetration"]
+  },
+  {
+    "id": "cdiff_01",
+    "mode": "armory",
+    "level": 2,
+    "syndrome": "C. difficile",
+    "summary": "68F, 3 weeks post-clindamycin, watery diarrhea x5 days, positive C. diff toxin.",
+    "task": "Treatment for initial non-severe C. difficile infection",
+    "vitals": { "temp": 37.5, "hr": 86, "rr": 16, "bp": "128/78", "spo2": 99 },
+    "constraints": [],
+    "likelyBugs": [],
+    "severity": "outpatient",
+    "bestRegimen": [
+      { "drug": "metronidazole", "dose": "500 mg", "route": "PO", "interval": "q8h" }
+    ],
+    "duration": "10 days",
+    "cultureEvent": null,
+    "teaching": "Non-severe CDI: oral vancomycin or fidaxomicin preferred over metronidazole by IDSA guidelines 2017+. Metronidazole is older approach but acceptable for non-severe initial episode.",
+    "pitfalls": ["IV metronidazole instead of PO - need luminal drug", "clindamycin - contraindicated in CDI", "TMP-SMX - not effective for CDI"]
+  },
+  {
+    "id": "endocarditis_01",
+    "mode": "bug_drill",
+    "level": 5,
+    "syndrome": "Endocarditis",
+    "summary": "45M, IVDU, native valve endocarditis, MRSA bacteremia confirmed. Tricuspid valve.",
+    "task": "Targeted therapy for MRSA native valve endocarditis",
+    "vitals": { "temp": 38.6, "hr": 100, "rr": 18, "bp": "116/74", "spo2": 97 },
+    "constraints": ["IVDU"],
+    "likelyBugs": ["mrsa"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "vancomycin", "dose": "15-20 mg/kg", "route": "IV", "interval": "q12h" }
+    ],
+    "duration": "42 days",
+    "cultureEvent": null,
+    "teaching": "MRSA endocarditis: vancomycin 6 weeks for native valve. Daptomycin is alternative. Right-sided (tricuspid) may allow shorter course (2 weeks in some guidelines). Monitor vancomycin AUC.",
+    "pitfalls": ["daptomycin for left-sided endocarditis - acceptable alternative", "short course < 4 weeks for native valve", "linezolid - not first-line for endocarditis"]
+  },
+  {
+    "id": "osteomyelitis_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "Osteomyelitis",
+    "summary": "55M, DM2, foot wound with bone probe positive, MRI confirms osteomyelitis. No MRSA history.",
+    "task": "Empiric antibiotics for diabetic foot osteomyelitis",
+    "vitals": { "temp": 37.8, "hr": 88, "rr": 16, "bp": "142/88", "spo2": 98 },
+    "constraints": ["DM2", "CrCl 50"],
+    "likelyBugs": ["mssa", "strep_pneumo", "e_coli", "anaerobes"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "pip_tazo", "dose": "3.375 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "42 days",
+    "cultureEvent": null,
+    "teaching": "Diabetic foot osteomyelitis: polymicrobial - need gram-positive, gram-negative, and anaerobic coverage. Pip-tazo covers all. Culture bone biopsy to guide de-escalation. Duration 6 weeks.",
+    "pitfalls": ["cefazolin alone - misses gram-negatives and anaerobes", "ceftriaxone + metronidazole - reasonable but misses Staph well", "missing that DFI is polymicrobial"]
+  },
+  {
+    "id": "pna_neut_01",
+    "mode": "armory",
+    "level": 4,
+    "syndrome": "Febrile neutropenia",
+    "summary": "55F, AML, day 12 post-chemotherapy, ANC 200, fever to 38.3. No localizing source.",
+    "task": "Empiric antibiotics for febrile neutropenia",
+    "vitals": { "temp": 38.4, "hr": 102, "rr": 20, "bp": "118/74", "spo2": 98 },
+    "constraints": ["neutropenic", "ANC 200"],
+    "likelyBugs": ["pseudomonas", "e_coli", "klebsiella", "mssa"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "cefepime", "dose": "2 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "until ANC > 500",
+    "cultureEvent": null,
+    "teaching": "Febrile neutropenia: anti-pseudomonal monotherapy (cefepime, pip-tazo, or meropenem). Do NOT add vancomycin empirically unless specific indications (hemodynamic instability, skin infection, mucositis). IDSA guideline.",
+    "pitfalls": ["adding vancomycin without indication - excess toxicity", "ceftriaxone - no Pseudomonas coverage", "metronidazole alone - far too narrow"]
+  },
+  {
+    "id": "cap_qtc_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "CAP",
+    "summary": "61F, on amiodarone, fever, cough, RLL infiltrate, inpatient CAP. QTc 510.",
+    "task": "Empiric antibiotics for CAP with prolonged QTc and amiodarone use",
+    "vitals": { "temp": 38.3, "hr": 94, "rr": 22, "bp": "130/80", "spo2": 92 },
+    "constraints": ["QTc 510", "amiodarone"],
+    "likelyBugs": ["strep_pneumo", "h_flu", "atypicals"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "ceftriaxone", "dose": "1 g", "route": "IV", "interval": "q24h" },
+      { "drug": "doxycycline", "dose": "100 mg", "route": "PO", "interval": "BID" }
+    ],
+    "duration": "5 days",
+    "cultureEvent": null,
+    "teaching": "Amiodarone prolongs QTc. Adding azithromycin or fluoroquinolone creates additive QT risk. Doxycycline is the safe atypical choice here.",
+    "pitfalls": ["azithromycin + amiodarone = dangerous QT combo", "levofloxacin + amiodarone = dangerous QT combo", "monotherapy without atypical coverage"]
+  },
+  {
+    "id": "culture_mssa_01",
+    "mode": "culture_drop",
+    "level": 4,
+    "syndrome": "Bacteremia",
+    "summary": "50M, febrile, started on vancomycin empirically for bacteremia. Blood culture result available.",
+    "task": "De-escalate empiric vancomycin based on culture result",
+    "vitals": { "temp": 38.1, "hr": 94, "rr": 18, "bp": "124/78", "spo2": 97 },
+    "constraints": [],
+    "likelyBugs": ["mssa"],
+    "severity": "inpatient_nonICU",
+    "currentRegimen": [
+      { "drug": "vancomycin", "dose": "1 g", "route": "IV", "interval": "q12h" }
+    ],
+    "bestRegimen": [
+      { "drug": "cefazolin", "dose": "2 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "14 days",
+    "cultureEvent": {
+      "time": "at_start",
+      "organism": "mssa",
+      "susceptibilities": {
+        "cefazolin": "S", "vancomycin": "S", "clindamycin": "S", "daptomycin": "S"
+      },
+      "bestDeescalation": "cefazolin",
+      "task": "Blood culture: MSSA. De-escalate.",
+      "teaching": "MSSA: cefazolin IV is superior to vancomycin for bacteremia. Randomized trials show lower failure rates and mortality. Always de-escalate."
+    },
+    "teaching": "De-escalation: MSSA confirmed, switch from vancomycin to cefazolin.",
+    "pitfalls": ["staying on vancomycin - inferior for MSSA", "using daptomycin - acceptable but cefazolin preferred"]
+  },
+  {
+    "id": "vre_uti_01",
+    "mode": "bug_drill",
+    "level": 5,
+    "syndrome": "UTI",
+    "summary": "VRE isolated in urine of symptomatic patient with UTI. Which drug covers VRE?",
+    "task": "Targeted therapy for VRE UTI",
+    "vitals": { "temp": 37.9, "hr": 88, "rr": 16, "bp": "126/80", "spo2": 98 },
+    "constraints": [],
+    "likelyBugs": ["vre"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "linezolid", "dose": "600 mg", "route": "PO", "interval": "q12h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "VRE UTI: linezolid PO achieves urinary levels. Daptomycin IV also covers VRE but requires IV. Nitrofurantoin may cover E. faecalis VRE but not E. faecium VRE.",
+    "pitfalls": ["vancomycin - VRE by definition resistant", "ceftriaxone - no Enterococcus coverage", "ampicillin - VRE by definition resistant"]
+  },
+  {
+    "id": "aspiration_01",
+    "mode": "armory",
+    "level": 2,
+    "syndrome": "Aspiration pneumonia",
+    "summary": "80M, nursing home, altered mental status, witnessed aspiration event, RLL/RML infiltrate, foul-smelling sputum.",
+    "task": "Empiric antibiotics for aspiration pneumonia",
+    "vitals": { "temp": 38.5, "hr": 98, "rr": 22, "bp": "122/78", "spo2": 91 },
+    "constraints": ["nursing home"],
+    "likelyBugs": ["anaerobes", "strep_pneumo", "e_coli"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "amp_sulbactam", "dose": "3 g", "route": "IV", "interval": "q6h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "Aspiration pneumonia: anaerobic coverage required. Amp-sulbactam covers gram-positives, gram-negatives, and anaerobes. Alternative: ceftriaxone + metronidazole. Clindamycin is acceptable but high C diff risk.",
+    "pitfalls": ["ceftriaxone alone - misses anaerobes", "clindamycin - C diff risk, better alternatives exist", "cefazolin - misses gram-negatives and anaerobes"]
+  },
+  {
+    "id": "pseudo_hap_01",
+    "mode": "bug_drill",
+    "level": 5,
+    "syndrome": "HAP",
+    "summary": "VAP. Tracheal culture: Pseudomonas aeruginosa. Currently on ceftriaxone.",
+    "task": "Targeted therapy for Pseudomonas VAP",
+    "vitals": { "temp": 38.9, "hr": 110, "rr": 24, "bp": "100/62", "spo2": 90 },
+    "constraints": ["intubated", "ICU"],
+    "likelyBugs": ["pseudomonas"],
+    "severity": "ICU",
+    "currentRegimen": [
+      { "drug": "ceftriaxone", "dose": "2 g", "route": "IV", "interval": "q24h" }
+    ],
+    "bestRegimen": [
+      { "drug": "cefepime", "dose": "2 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "Pseudomonas: needs anti-pseudomonal agent. Ceftriaxone has NO Pseudomonas activity. Escalate to cefepime, pip-tazo, or meropenem based on susceptibilities.",
+    "pitfalls": ["continuing ceftriaxone - no Pseudomonas coverage", "adding metronidazole - doesn't help", "using carbapenem when cefepime susceptible - save carbapenems"]
+  },
+  {
+    "id": "renal_vanco_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "SSTI",
+    "summary": "68M, MRSA risk factor, severe cellulitis. CrCl 20. No dialysis.",
+    "task": "Empiric MRSA therapy with severe renal impairment",
+    "vitals": { "temp": 38.4, "hr": 96, "rr": 18, "bp": "138/88", "spo2": 97 },
+    "constraints": ["CrCl 20", "MRSA risk"],
+    "likelyBugs": ["mrsa"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "vancomycin", "dose": "15-20 mg/kg", "route": "IV", "interval": "q24h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "Vancomycin dose adjustment for CrCl 20: extended interval (q24h-q48h) with close level monitoring. AUC-guided dosing. Daptomycin also requires renal adjustment (q48h). Always adjust for renal function.",
+    "pitfalls": ["standard q12h vancomycin without adjustment - toxicity risk", "daptomycin q24h without adjustment for CrCl < 30", "linezolid - no renal adjustment needed, alternative option"]
+  },
+  {
+    "id": "sepsis_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "Sepsis",
+    "summary": "55M, septic shock, unknown source. Found down at home. No prior antibiotics. Started on pressors.",
+    "task": "Empiric broad-spectrum antibiotics for septic shock - unknown source",
+    "vitals": { "temp": 39.2, "hr": 128, "rr": 26, "bp": "82/50", "spo2": 89 },
+    "constraints": ["septic shock", "vasopressors"],
+    "likelyBugs": ["e_coli", "klebsiella", "mrsa", "strep_pneumo"],
+    "severity": "ICU",
+    "bestRegimen": [
+      { "drug": "vancomycin", "dose": "15-20 mg/kg", "route": "IV", "interval": "q12h" },
+      { "drug": "pip_tazo", "dose": "4.5 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "7 days",
+    "cultureEvent": null,
+    "teaching": "Septic shock - unknown source: broad coverage justified while source identified. Vancomycin + pip-tazo covers MRSA, gram-negatives, anaerobes. De-escalate once cultures and source identified.",
+    "pitfalls": ["narrow coverage for septic shock - undertreating", "meropenem + vancomycin - very broad but acceptable in septic shock", "forgetting to de-escalate once source identified"]
+  },
+  {
+    "id": "pregnancy_01",
+    "mode": "armory",
+    "level": 3,
+    "syndrome": "UTI",
+    "summary": "26F, 22 weeks pregnant, UTI symptoms, urine culture: E. coli susceptible to all tested drugs.",
+    "task": "Appropriate antibiotic for UTI in pregnancy",
+    "vitals": { "temp": 37.4, "hr": 82, "rr": 16, "bp": "112/70", "spo2": 99 },
+    "constraints": ["pregnancy 22 weeks"],
+    "likelyBugs": ["e_coli"],
+    "severity": "outpatient",
+    "bestRegimen": [
+      { "drug": "cephalexin", "dose": "500 mg", "route": "PO", "interval": "q6h" }
+    ],
+    "duration": "3 days",
+    "cultureEvent": null,
+    "teaching": "Pregnancy: avoid fluoroquinolones (cartilage), doxycycline (teeth/bone), TMP-SMX in first trimester (folate antagonist) and near term (kernicterus). Cephalexin or amoxicillin-clavulanate are safe.",
+    "pitfalls": ["doxycycline - contraindicated pregnancy", "fluoroquinolones - contraindicated pregnancy", "TMP-SMX near term - kernicterus risk", "nitrofurantoin near term - hemolytic anemia risk"]
+  },
+  {
+    "id": "esbl_pyelo_01",
+    "mode": "culture_drop",
+    "level": 5,
+    "syndrome": "Pyelonephritis",
+    "summary": "60M, pyelo, started on ceftriaxone empirically. Culture resulted.",
+    "task": "Adjust therapy based on ESBL culture result",
+    "vitals": { "temp": 38.5, "hr": 100, "rr": 20, "bp": "118/76", "spo2": 97 },
+    "constraints": ["CrCl 55"],
+    "likelyBugs": ["e_coli"],
+    "severity": "inpatient_nonICU",
+    "currentRegimen": [
+      { "drug": "ceftriaxone", "dose": "2 g", "route": "IV", "interval": "q24h" }
+    ],
+    "bestRegimen": [
+      { "drug": "ertapenem", "dose": "1 g", "route": "IV", "interval": "q24h" }
+    ],
+    "duration": "14 days",
+    "cultureEvent": {
+      "time": "at_start",
+      "organism": "e_coli",
+      "susceptibilities": {
+        "ceftriaxone": "R", "cefepime": "R", "pip_tazo": "I", "meropenem": "S", "ertapenem": "S", "ciprofloxacin": "R"
+      },
+      "bestDeescalation": "ertapenem",
+      "task": "Culture: ESBL-producing E. coli. Ceftriaxone resistant. Escalate therapy.",
+      "teaching": "ESBL E. coli: all cephalosporins unreliable. Ertapenem is preferred (covers ESBL, narrower than meropenem, no Pseudomonas coverage needed here). Save meropenem for when Pseudomonas also a concern."
+    },
+    "teaching": "ESBL requires escalation to carbapenem. Ertapenem preferred over meropenem when Pseudomonas not a concern - stewardship.",
+    "pitfalls": ["continuing ceftriaxone - resistant", "switching to cefepime - ESBL resistant to all cephalosporins", "using meropenem when ertapenem sufficient - carbapenem sparing"]
+  },
+  {
+    "id": "pcn_allergy_01",
+    "mode": "armory",
+    "level": 2,
+    "syndrome": "CAP",
+    "summary": "40F, inpatient CAP, penicillin allergy (hives). No MRSA risk, QTc normal.",
+    "task": "Empiric CAP therapy in patient with penicillin allergy",
+    "vitals": { "temp": 38.1, "hr": 96, "rr": 20, "bp": "126/80", "spo2": 93 },
+    "constraints": ["PCN allergy - hives"],
+    "likelyBugs": ["strep_pneumo", "h_flu", "atypicals"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "levofloxacin", "dose": "750 mg", "route": "IV", "interval": "daily" }
+    ],
+    "duration": "5 days",
+    "cultureEvent": null,
+    "teaching": "PCN allergy with hives: low cross-reactivity with cephalosporins (~1-2%), but caution still warranted. Respiratory fluoroquinolone (levofloxacin) covers both typical and atypical CAP pathogens - safe alternative. Note: cephalosporins may be used in most PCN allergies if not anaphylaxis.",
+    "pitfalls": ["ceftriaxone - cross-reactivity concern with hive-type PCN allergy (though low risk)", "azithromycin monotherapy - inadequate for hospitalized CAP", "ciprofloxacin - poor Strep pneumo coverage"]
+  },
+  {
+    "id": "bug_drill_pseudomonas",
+    "mode": "bug_drill",
+    "level": 3,
+    "syndrome": "Bacteremia",
+    "summary": "Pseudomonas aeruginosa bacteremia. No prior antibiotics. Which anti-pseudomonal agent to choose?",
+    "task": "Targeted therapy for Pseudomonas bacteremia - select coverage",
+    "vitals": { "temp": 38.7, "hr": 110, "rr": 22, "bp": "108/68", "spo2": 95 },
+    "constraints": [],
+    "likelyBugs": ["pseudomonas"],
+    "severity": "inpatient_nonICU",
+    "bestRegimen": [
+      { "drug": "cefepime", "dose": "2 g", "route": "IV", "interval": "q8h" }
+    ],
+    "duration": "14 days",
+    "cultureEvent": null,
+    "teaching": "Pseudomonas bacteremia: use narrowest anti-pseudomonal agent that susceptibilities support. Cefepime preferred when susceptible. Reserve meropenem for resistant Pseudomonas or concomitant ESBL.",
+    "pitfalls": ["ceftriaxone - no Pseudomonas coverage", "meropenem when cefepime susceptible - unnecessary carbapenem use", "vancomycin alone - no gram-negative coverage"]
+  }
+]

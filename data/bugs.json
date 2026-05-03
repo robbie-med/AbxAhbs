@@ -1,0 +1,123 @@
+[
+  {
+    "id": "strep_pneumo",
+    "displayName": "Strep pneumo",
+    "gram": "positive coccus",
+    "usualSites": ["CAP", "meningitis", "sinusitis", "otitis"],
+    "preferredClasses": ["Cephalosporin"],
+    "preferredColor": "teal",
+    "usualFirstLine": ["ceftriaxone", "amoxicillin", "penicillin"],
+    "avoidIfAlternatives": [],
+    "teaching": "Ceftriaxone is workhorse. Add atypical coverage (doxycycline preferred over azithromycin if QTc elevated). Fluoroquinolone if PCN allergy."
+  },
+  {
+    "id": "h_flu",
+    "displayName": "H. flu",
+    "gram": "negative rod",
+    "usualSites": ["CAP", "sinusitis", "otitis", "COPD exacerbation"],
+    "preferredClasses": ["Cephalosporin"],
+    "preferredColor": "teal",
+    "usualFirstLine": ["ceftriaxone", "amoxicillin", "amp_sulbactam"],
+    "avoidIfAlternatives": [],
+    "teaching": "Ceftriaxone covers well. Beta-lactamase producers need beta-lactam/inhibitor combo or cephalosporin."
+  },
+  {
+    "id": "atypicals",
+    "displayName": "Atypicals",
+    "gram": "atypical (no cell wall)",
+    "usualSites": ["CAP", "walking pneumonia"],
+    "preferredClasses": ["Atypical Agent"],
+    "preferredColor": "orange",
+    "usualFirstLine": ["doxycycline", "azithromycin", "levofloxacin"],
+    "avoidIfAlternatives": ["azithromycin if QTc elevated"],
+    "teaching": "Mycoplasma, Chlamydophila, Legionella. Not covered by beta-lactams. Add doxycycline or azithromycin to ceftriaxone for CAP."
+  },
+  {
+    "id": "mssa",
+    "displayName": "MSSA",
+    "gram": "positive coccus",
+    "usualSites": ["SSTI", "bacteremia", "endocarditis", "osteomyelitis"],
+    "preferredClasses": ["Cephalosporin"],
+    "preferredColor": "teal",
+    "usualFirstLine": ["cefazolin", "nafcillin", "cephalexin"],
+    "avoidIfAlternatives": ["vancomycin (inferior to cefazolin for MSSA)"],
+    "teaching": "Use cefazolin IV (preferred over vancomycin for MSSA bacteremia). De-escalate from vancomycin once susceptibilities confirm MSSA."
+  },
+  {
+    "id": "mrsa",
+    "displayName": "MRSA",
+    "gram": "positive coccus",
+    "usualSites": ["SSTI", "bacteremia", "pneumonia", "osteomyelitis"],
+    "preferredClasses": ["MRSA Agent"],
+    "preferredColor": "red",
+    "usualFirstLine": ["vancomycin", "daptomycin", "linezolid"],
+    "avoidIfAlternatives": [],
+    "teaching": "Vancomycin for most systemic MRSA. Daptomycin for bacteremia/endocarditis but NOT pneumonia. Linezolid for pneumonia or VRE. TMP-SMX or doxycycline for uncomplicated SSTI."
+  },
+  {
+    "id": "e_coli",
+    "displayName": "E. coli",
+    "gram": "negative rod",
+    "usualSites": ["UTI", "pyelo", "intraabdominal", "bacteremia"],
+    "preferredClasses": ["Cephalosporin"],
+    "preferredColor": "teal",
+    "usualFirstLine": ["ceftriaxone", "pip_tazo", "tmp_smx"],
+    "avoidIfAlternatives": ["meropenem"],
+    "teaching": "Use source and susceptibilities. Ceftriaxone for susceptible isolates. Avoid carbapenems unless ESBL or severe/resistant context."
+  },
+  {
+    "id": "klebsiella",
+    "displayName": "Klebsiella",
+    "gram": "negative rod",
+    "usualSites": ["pyelo", "pneumonia", "bacteremia", "liver abscess"],
+    "preferredClasses": ["Cephalosporin"],
+    "preferredColor": "teal",
+    "usualFirstLine": ["ceftriaxone", "pip_tazo", "meropenem (ESBL)"],
+    "avoidIfAlternatives": ["meropenem for susceptible strains"],
+    "teaching": "Susceptible Klebsiella: ceftriaxone. ESBL-producing: ertapenem or meropenem. Intrinsically resistant to ampicillin."
+  },
+  {
+    "id": "pseudomonas",
+    "displayName": "Pseudomonas",
+    "gram": "negative rod",
+    "usualSites": ["HAP", "VAP", "bacteremia", "UTI", "wound"],
+    "preferredClasses": ["Cephalosporin", "Carbapenem"],
+    "preferredColor": "teal-purple",
+    "usualFirstLine": ["cefepime", "pip_tazo", "meropenem"],
+    "avoidIfAlternatives": [],
+    "teaching": "Anti-pseudomonal coverage needed for HAP/VAP, neutropenic fever, prior Pseudomonas, bronchiectasis. Cefepime, pip-tazo, or meropenem. Check susceptibilities - multi-drug resistance common."
+  },
+  {
+    "id": "enterococcus_faecalis",
+    "displayName": "Enterococcus faecalis",
+    "gram": "positive coccus",
+    "usualSites": ["UTI", "bacteremia", "endocarditis", "intraabdominal"],
+    "preferredClasses": ["Penicillin"],
+    "preferredColor": "blue",
+    "usualFirstLine": ["ampicillin", "amoxicillin", "pip_tazo"],
+    "avoidIfAlternatives": ["vancomycin (ampicillin preferred if susceptible)"],
+    "teaching": "Ampicillin preferred over vancomycin for susceptible E. faecalis. Cephalosporins do NOT cover Enterococcus - common pitfall."
+  },
+  {
+    "id": "anaerobes",
+    "displayName": "Anaerobes",
+    "gram": "mixed",
+    "usualSites": ["intraabdominal", "aspiration pneumonia", "dental/oral", "necrotizing fasciitis"],
+    "preferredClasses": ["Anaerobe Agent"],
+    "preferredColor": "brown",
+    "usualFirstLine": ["metronidazole", "amp_sulbactam", "pip_tazo"],
+    "avoidIfAlternatives": ["clindamycin (high C diff risk)"],
+    "teaching": "Metronidazole + ceftriaxone for intraabdominal. Pip-tazo covers anaerobes. Cephalosporins alone do NOT cover anaerobes below the diaphragm."
+  },
+  {
+    "id": "vre",
+    "displayName": "VRE",
+    "gram": "positive coccus",
+    "usualSites": ["UTI", "bacteremia", "wound"],
+    "preferredClasses": ["MRSA Agent"],
+    "preferredColor": "red",
+    "usualFirstLine": ["linezolid", "daptomycin"],
+    "avoidIfAlternatives": [],
+    "teaching": "Vancomycin-resistant Enterococcus. Linezolid or daptomycin. Nitrofurantoin may work for UTI only if E. faecalis."
+  }
+]
